@@ -7,13 +7,13 @@ function AlertBanner({ patients = [] }) {
 
   useEffect(() => {
     // Generate alerts for high-risk patients
-    const highRiskPatients = patients.filter(p => p.current_prob > 0.7);
-    const newAlerts = highRiskPatients.map(patient => ({
+    const highRiskPatients = patients.filter((p) => p.current_prob > 0.7);
+    const newAlerts = highRiskPatients.map((patient) => ({
       id: patient.patient_id,
       type: 'high-risk',
-      message: `High risk alert: ${patient.name} in ${patient.ward_type}`,
+      message: `High risk alert: ${patient.name} in ${patient.ward}`,
       probability: patient.current_prob,
-      timestamp: new Date()
+      timestamp: new Date(),
     }));
 
     setAlerts(newAlerts);
@@ -48,7 +48,7 @@ function AlertBanner({ patients = [] }) {
         <div className="alert-details">
           <div className="alert-text">{currentAlert.message}</div>
           <div className="alert-meta">
-            Risk: {(currentAlert.probability * 100).toFixed(1)}% • 
+            Risk: {(currentAlert.probability * 100).toFixed(1)}% •
             {currentAlert.timestamp.toLocaleTimeString()}
           </div>
         </div>
@@ -59,10 +59,7 @@ function AlertBanner({ patients = [] }) {
         )}
       </div>
       <div className="alert-progress">
-        <div 
-          className="alert-progress-bar"
-          style={{ animationDuration: '4s' }}
-        ></div>
+        <div className="alert-progress-bar" style={{ animationDuration: '4s' }}></div>
       </div>
     </div>
   );

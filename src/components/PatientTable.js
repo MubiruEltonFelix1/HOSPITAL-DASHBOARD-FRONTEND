@@ -21,6 +21,7 @@ function PatientTable({ patients }) {
   };
 
   const getWardIcon = (wardType) => {
+    if (!wardType) return '🛏️';
     if (wardType.toLowerCase().includes('icu')) return '🏥';
     if (wardType.toLowerCase().includes('emergency')) return '🚨';
     if (wardType.toLowerCase().includes('surgery')) return '⚕️';
@@ -82,7 +83,7 @@ function PatientTable({ patients }) {
                 <td>
                   <div className="ward-info">
                     <span className="ward-icon">{getWardIcon(p.ward_type)}</span>
-                    <span className="ward-name">{p.ward_type}</span>
+                    <span className="ward-name">{p.ward}</span>
                   </div>
                 </td>
                 <td>
@@ -94,14 +95,12 @@ function PatientTable({ patients }) {
                 <td>
                   <div className="probability-cell">
                     <div className="probability-bar">
-                      <div 
+                      <div
                         className={`probability-fill risk-${getRiskLevel(p.current_prob)}`}
                         style={{ width: `${p.current_prob * 100}%` }}
                       ></div>
                     </div>
-                    <span className="probability-text">
-                      {(p.current_prob * 100).toFixed(1)}%
-                    </span>
+                    <span className="probability-text">{(p.current_prob * 100).toFixed(1)}%</span>
                   </div>
                 </td>
                 <td>
